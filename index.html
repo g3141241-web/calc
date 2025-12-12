@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>iPhone Settings Clone</title>
+<style>
+/* ===== BASE ===== */
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", Arial;
+  background: #f2f2f7;
+  color: #000;
+  overflow: hidden;
+}
+#app { position: relative; width: 100%; height: 100vh; overflow: hidden; }
+
+/* ===== PAGES ===== */
+.page {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: #f2f2f7;
+  top: 0;
+  left: 100%;
+  transition: 0.3s;
+  overflow-y: auto;
+}
+.page.active { left: 0; }
+.page.back { left: -100%; }
+
+/* ===== HEADER ===== */
+.ios-header {
+  padding: 40px 16px 10px;
+  background: #f2f2f7;
+  position: sticky;
+  top: 0;
+  z-index: 5;
+}
+.ios-header .title-big { font-size: 32px; font-weight: 700; }
+.ios-header .back-btn {
+  position: absolute; left: 10px; top: 45px; font-size: 30px;
+  background: none; border: none; cursor: pointer;
+}
+
+/* ===== CARD ===== */
+.content { padding: 0 16px 40px; }
+.ios-card { background: white; border-radius: 14px; padding: 4px 0; margin-bottom: 20px; box-shadow: 0 0 0 1px rgba(0,0,0,0.05); }
+.ios-item { display: flex; justify-content: space-between; align-items: center; padding: 14px 16px; font-size: 17px; cursor: pointer; }
+.left { display: flex; align-items: center; gap: 12px; }
+.icon { width: 28px; height: 28px; border-radius: 8px; }
+.value { color: #8e8e93; }
+.arrow { color: #c0c0c0; }
+.ios-divider { height: 1px; background: #c6c6c8; margin-left: 56px; }
+
+/* ===== SWITCH ===== */
+.switch { position: relative; width: 50px; height: 30px; }
+.switch input { opacity: 0; width: 0; height: 0; }
+.slider { position: absolute; cursor: pointer; background-color: #ccc; border-radius: 34px; top: 0; left: 0; right: 0; bottom: 0; transition: .2s; }
+.slider:before { content: ""; position: absolute; height: 26px; width: 26px; left: 2px; bottom: 2px; background: #fff; border-radius: 50%; transition: .2s; }
+input:checked + .slider { background: #34c759; }
+input:checked + .slider:before { transform: translateX(20px); }
+</style>
+</head>
+<body>
+
+<div id="app">
+
+<!-- ========== HOME PAGE ========== -->
+<div id="home" class="page active">
+  <header class="ios-header"><div class="title-big">Настройки</div></header>
+  <div class="content">
+    <div class="ios-card">
+      <div class="ios-item">
+        <div class="left"><div class="icon" style="background:#ff3b30"></div><span>Авиарежим</span></div>
+        <label class="switch"><input type="checkbox"><span class="slider"></span></label>
+      </div>
+      <div class="ios-divider"></div>
+      <div class="ios-item" onclick="openPage('wifi')">
+        <div class="left"><div class="icon" style="background:#007aff"></div><span>Wi-Fi</span></div>
+        <span class="value">My Wi-Fi</span>
+      </div>
+      <div class="ios-divider"></div>
+      <div class="ios-item" onclick="openPage('bluetooth')">
+        <div class="left"><div class="icon" style="background:#34c759"></div><span>Bluetooth</span></div>
+        <span class="value">Вкл</span>
+      </div>
+    </div>
+
+    <div class="ios-card">
+      <div class="ios-item" onclick="openPage('sounds')"><div class="left"><div class="icon" style="background:#af52de"></div><span>Звуки</span></div></div>
+      <div class="ios-divider"></div>
+      <div class="ios-item" onclick="openPage('display')"><div class="left"><div class="icon" style="background:#5856d6"></div><span>Экран и яркость</span></div></div>
+      <div class="ios-divider"></div>
+      <div class="ios-item" onclick="openPage('general')"><div class="left"><div class="icon" style="background:#ff9500"></div><span>Основные</span></div></div>
+      <div class="ios-divider"></div>
+      <div class="ios-item" onclick="openPage('accessibility')"><div class="left"><div class="icon" style="background:#ffcc00"></div><span>Универсальный доступ</span></div></div>
+      <div class="ios-divider"></div>
+      <div class="ios-item" onclick="openPage('battery')"><div class="left"><div class="icon" style="background:#34c759"></div><span>Батарея</span></div></div>
+      <div class="ios-divider"></div>
+      <div class="ios-item" onclick="openPage('privacy')"><div class="left"><div class="icon" style="background:#5856d6"></div><span>Конфиденциальность</span></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== Wi-Fi PAGE ===== -->
+<div id="wifi" class="page">
+  <header class="ios-header"><button class="back-btn" onclick="goBack()">‹</button><div class="title-big">Wi-Fi</div></header>
+  <div class="content">
+    <div class="ios-card">
+      <div class="ios-item"><span>Wi-Fi</span><label class="switch"><input type="checkbox" checked><span class="slider"></span></label></div>
+    </div>
+    <div class="ios-card">
+      <div class="ios-item"><span>My Wi-Fi</span></div>
+      <div class="ios-divider"></div>
+      <div class="ios-item"><span>Office</span></div>
+      <div class="ios-divider"></div>
+      <div class="ios-item"><span>Guest</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== Bluetooth PAGE ===== -->
+<div id="bluetooth" class="page">
+  <header class="ios-header"><button class="back-btn" onclick="goBack()">‹</button><div class="title-big">Bluetooth</div></header>
+  <div class="content">
+    <div class="ios-card">
+      <div class="ios-item"><span>Bluetooth</span><label class="switch"><input type="checkbox" checked><span class="slider"></span></label></div>
+    </div>
+    <div class="ios-card">
+      <div class="ios-item"><span>Headphones</span></div>
+      <div class="ios-divider"></div>
+      <div class="ios-item"><span>Keyboard</span></div>
+      <div class="ios-divider"></div>
+      <div class="ios-item"><span>Mouse</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== Sounds PAGE ===== -->
+<div id="sounds" class="page">
+  <header class="ios-header"><button class="back-btn" onclick="goBack()">‹</button><div class="title-big">Звуки</div></header>
+  <div class="content">
+    <div class="ios-card">
+      <div class="ios-item">Мелодия звонка</div>
+      <div class="ios-divider"></div>
+      <div class="ios-item">Звонок сообщений</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== Display PAGE ===== -->
+<div id="display" class="page">
+  <header class="ios-header"><button class="back-btn" onclick="goBack()">‹</button><div class="title-big">Экран и яркость</div></header>
+  <div class="content">
+    <div class="ios-card">
+      <div class="ios-item">Яркость</div>
+      <div class="ios-divider"></div>
+      <div class="ios-item">Тёмная тема</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== General PAGE ===== -->
+<div id="general" class="page">
+  <header class="ios-header"><button class="back-btn" onclick="goBack()">‹</button><div class="title-big">Основные</div></header>
+  <div class="content">
+    <div class="ios-card">
+      <div class="ios-item">Обновление ПО</div>
+      <div class="ios-divider"></div>
+      <div class="ios-item">Информация</div>
+      <div class="ios-divider"></div>
+      <div class="ios-item">Сброс</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== Accessibility PAGE ===== -->
+<div id="accessibility" class="page">
+  <header class="ios-header"><button class="back-btn" onclick="goBack()">‹</button><div class="title-big">Универсальный доступ</div></header>
+  <div class="content">
+    <div class="ios-card">
+      <div class="ios-item">VoiceOver</div>
+      <div class="ios-divider"></div>
+      <div class="ios-item">Увеличение</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== Battery PAGE ===== -->
+<div id="battery" class="page">
+  <header class="ios-header"><button class="back-btn" onclick="goBack()">‹</button><div class="title-big">Батарея</div></header>
+  <div class="content">
+    <div class="ios-card">
+      <div class="ios-item">Процент заряда</div>
+      <div class="ios-divider"></div>
+      <div class="ios-item">Режим энергосбережения</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== Privacy PAGE ===== -->
+<div id="privacy" class="page">
+  <header class="ios-header"><button class="back-btn" onclick="goBack()">‹</button><div class="title-big">Конфиденциальность</div></header>
+  <div class="content">
+    <div class="ios-card">
+      <div class="ios-item">Локация</div>
+      <div class="ios-divider"></div>
+      <div class="ios-item">Контакты</div>
+      <div class="ios-divider"></div>
+      <div class="ios-item">Камера</div>
+      <div class="ios-divider"></div>
+      <div class="ios-item">Микрофон</div>
+    </div>
+  </div>
+</div>
+
+</div>
+
+<script>
+let historyStack = ["home"];
+
+function openPage(pageId){
+  const current = historyStack[historyStack.length-1];
+  const next = document.getElementById(pageId);
+  const curPage = document.getElementById(current);
+  next.style.transition="0s";
+  next.classList.remove("back");
+  next.classList.add("active");
+  next.style.left="100%";
+  setTimeout(()=>{
+    next.style.transition="0.3s";
+    next.style.left="0%";
+    curPage.style.left="-30%";
+  },10);
+  historyStack.push(pageId);
+}
+
+function goBack(){
+  if(historyStack.length<=1) return;
+  const current = historyStack.pop();
+  const prev = historyStack[historyStack.length-1];
+  const curPage = document.getElementById(current);
+  const prevPage = document.getElementById(prev);
+  prevPage.classList.add("active");
+  prevPage.style.left="-30%";
+  setTimeout(()=>{
+    prevPage.style.left="0%";
+    curPage.style.left="100%";
+  },10);
+}
+</script>
+
+</body>
+</html>

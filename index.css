@@ -1,0 +1,117 @@
+:root {
+  --bg: #f2f2f7;
+  --card-bg: #fff;
+  --text: #000;
+  --divider: #c6c6c8;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", Arial;
+  color: var(--text);
+}
+
+.ios-header {
+  padding: 40px 16px 10px;
+  background: var(--bg);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.title-big {
+  font-size: 32px;
+  font-weight: 700;
+}
+
+.content {
+  padding: 0 16px 40px;
+}
+
+.ios-card {
+  background: var(--card-bg);
+  border-radius: 14px;
+  padding: 4px 0;
+  margin-bottom: 20px;
+  box-shadow: 0 0 0 1px rgba(0,0,0,0.05);
+}
+
+.ios-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 16px;
+  font-size: 17px;
+}
+
+.left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+}
+
+.icon-red { background: #ff3b30; }
+.icon-blue { background: #007aff; }
+.icon-green { background: #34c759; }
+.icon-gray { background: #8e8e93; }
+.icon-purple { background: #af52de; }
+
+.value {
+  color: #8e8e93;
+}
+
+.ios-divider {
+  height: 1px;
+  background: var(--divider);
+  margin-left: 56px;
+}
+
+/* iOS switch */
+.switch {
+  position: relative;
+  width: 50px;
+  height: 30px;
+}
+
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.slider {
+  position: absolute;
+  cursor: pointer;
+  background-color: #ccc;
+  border-radius: 34px;
+  top: 0; left: 0;
+  right: 0; bottom: 0;
+  transition: .2s;
+}
+
+.slider:before {
+  content: "";
+  position: absolute;
+  height: 26px;
+  width: 26px;
+  left: 2px;
+  bottom: 2px;
+  background: #fff;
+  border-radius: 50%;
+  transition: .2s;
+}
+
+input:checked + .slider {
+  background: #34c759;
+}
+
+input:checked + .slider:before {
+  transform: translateX(20px);
+}
